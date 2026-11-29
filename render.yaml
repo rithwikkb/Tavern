@@ -6,6 +6,9 @@ services:
     name: tavern
     runtime: python
     plan: free
+    # deploy main only after its GitHub checks pass. Set here, not just in the dashboard,
+    # because a Blueprint sync resets dashboard settings to what this file says.
+    autoDeployTrigger: checksPass
     buildCommand: ./build.sh
     startCommand: gunicorn mistyrose.wsgi --chdir mistyrose --workers 2 --threads 4 --timeout 60
     envVars:
