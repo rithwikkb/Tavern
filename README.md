@@ -61,6 +61,8 @@ The image is a multi-stage build: Node builds the React frontend, and only the b
 
 ## Running locally
 
+You need Python 3.12 and Node 24 (which comes with npm 11; the version is in `.nvmrc`, so `nvm use` picks it up). CI, the Docker image and Render all use the same versions.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
