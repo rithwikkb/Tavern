@@ -39,3 +39,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # one PR for all action updates: steps that must stay on the same version (like
+      # CodeQL's init and analyze) can't be split into separate, failing PRs
+      github-actions:
+        patterns: ["*"]

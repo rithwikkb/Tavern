@@ -2,7 +2,7 @@
 # files are copied into a slim Python image that runs Django with gunicorn.
 
 # ---- 1. Build the frontend ----
-FROM node:22-alpine AS frontend
+FROM node:24-alpine AS frontend
 WORKDIR /app/frontend
 # dependencies first, so they're cached until package*.json changes
 COPY frontend/package.json frontend/package-lock.json ./

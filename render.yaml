@@ -11,8 +11,9 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
+      # keep in step with CI and the Dockerfile (Node 24 / npm 11)
       - key: NODE_VERSION
-        value: "22"
+        value: "24"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
