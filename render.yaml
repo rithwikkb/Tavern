@@ -9,6 +9,9 @@ services:
     # deploy main only after its GitHub checks pass. Set here, not just in the dashboard,
     # because a Blueprint sync resets dashboard settings to what this file says.
     autoDeployTrigger: checksPass
+    # Render checks this itself: it restarts an instance that stops answering, and
+    # only switches traffic to a new deploy once it answers
+    healthCheckPath: /healthz/
     buildCommand: ./build.sh
     startCommand: gunicorn mistyrose.wsgi --chdir mistyrose --workers 2 --threads 4 --timeout 60
     envVars:

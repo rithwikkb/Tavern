@@ -1,8 +1,9 @@
 from django.http import JsonResponse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 
-@require_GET
+# GET and HEAD: uptime monitors such as UptimeRobot check with HEAD first
+@require_safe
 def healthz(request):
     """
     Liveness check for uptime monitoring: answers as long as the app is running.
