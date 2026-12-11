@@ -12,7 +12,13 @@ class HealthCheckTest(TestCase):
         self.assertEqual(json.loads(response.content), {'status': 'ok'})
         self.assertEqual(response['Cache-Control'], 'no-store')
 
-    def test_only_answers_get(self):
+    def test_answers_head_for_uptime_monitors(self):
+        # UptimeRobot checks with HEAD first; a 405 would count as the site being down
+        response = self.client.head('/healthz/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b'')
+
+    def test_only_answers_get_and_head(self):
         self.assertEqual(self.client.post('/healthz/').status_code, 405)
 
 
